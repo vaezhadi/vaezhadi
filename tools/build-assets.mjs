@@ -1,6 +1,13 @@
 /* ------------------------------------------------------------------
- *  build-assets.mjs — zero-dependency SVG generator for vahadi's
- *  profile cards (dark + light modes using tools/palette.json).
+ *  build-assets.mjs — SVG card generator for vahadi's profile
+ *  (dark + light modes using tools/palette.json).
+ *
+ *  Icons are loaded directly from official open-source GitHub icon
+ *  repositories (zero hand-drawn paths):
+ *    - Brand / stack icons: simple-icons/simple-icons (local npm
+ *      package first, raw.githubusercontent.com fallback)
+ *    - Activity / UI icons: lucide-icons/lucide (fetched from
+ *      raw.githubusercontent.com and cached in tools/.icon-cache/)
  *
  *  run:  node tools/build-assets.mjs
  *        node tools/build-assets.mjs --now 2026-12-29T15:27:00Z
@@ -12,6 +19,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const ASSETS = join(ROOT, 'assets');
 const LOGOS_DIR = join(ASSETS, 'logos');
+const ICON_CACHE_DIR = join(ROOT, 'tools/.icon-cache');
 
 const cfg = JSON.parse(readFileSync(join(ROOT, 'tools/profile.config.json'), 'utf8'));
 const palette = JSON.parse(readFileSync(join(ROOT, 'tools/palette.json'), 'utf8'));
@@ -36,6 +44,96 @@ const parseNowArg = () => {
   }
   return new Date();
 };
+
+/* ---- Official icon sources (Simple Icons + Lucide) --------------- */
+const SIMPLE_ICON_MAP = {
+  python: { exportName: 'siPython', slug: 'python' },
+  javascript: { exportName: 'siJavascript', slug: 'javascript' },
+  typescript: { exportName: 'siTypescript', slug: 'typescript' },
+  dart: { exportName: 'siDart', slug: 'dart' },
+  flutter: { exportName: 'siFlutter', slug: 'flutter' },
+  nextjs: { exportName: 'siNextdotjs', slug: 'nextdotjs' },
+  gemini: { exportName: 'siGooglegemini', slug: 'googlegemini' },
+  mongodb: { exportName: 'siMongodb', slug: 'mongodb' },
+  postgresql: { exportName: 'siPostgresql', slug: 'postgresql' },
+  gcp: { exportName: 'siGooglecloud', slug: 'googlecloud' },
+  netlify: { exportName: 'siNetlify', slug: 'netlify' },
+};
+
+const LUCIDE_ICON_MAP = {
+  coding: 'code-xml',
+  school: 'graduation-cap',
+  training: 'dumbbell',
+  sleep: 'moon',
+  agent: 'bot',
+  llm: 'cpu',
+};
+
+function extractSvgInner(svg) {
+  const noComments = svg.replace(/<!--[\s\S]*?-->/g, '');
+  const match = noComments.match(/<svg[^>]*>([\s\S]*?)<\/svg>/i);
+  return (match ? match[1] : noComments)
+    .replace(/<title>[\s\S]*?<\/title>/gi, '')
+    .trim();
+}
+
+async function fetchCachedText(cacheName, url) {
+  mkdirSync(ICON_CACHE_DIR, { recursive: true });
+  const cachePath = join(ICON_CACHE_DIR, cacheName);
+  if (existsSync(cachePath)) {
+    return readFileSync(cachePath, 'utf8');
+  }
+  const res = await fetch(url);
+  if (!res.ok) {
+    throw new Error(`Failed to fetch icon from ${url}: HTTP ${res.status}`);
+  }
+  const text = await res.text();
+  writeFileSync(cachePath, text, 'utf8');
+  return text;
+}
+
+async function loadIcons() {
+  let simplePkg = null;
+  try {
+    simplePkg = await import('simple-icons');
+  } catch {
+    // Fallback to raw.githubusercontent.com/simple-icons/simple-icons
+  }
+
+  const brandPaths = {};
+  for (const [key, { exportName, slug }] of Object.entries(SIMPLE_ICON_MAP)) {
+    const local = simplePkg?.[exportName];
+    if (local?.path) {
+      brandPaths[key] = { type: 'fill', inner: `<path d="${local.path}"/>` };
+      continue;
+    }
+    const raw = await fetchCachedText(
+      `si-${slug}.svg`,
+      `https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/${slug}.svg`
+    );
+    brandPaths[key] = { type: 'fill', inner: extractSvgInner(raw) };
+  }
+
+  const lucideInner = {};
+  for (const [key, name] of Object.entries(LUCIDE_ICON_MAP)) {
+    const raw = await fetchCachedText(
+      `lucide-${name}.svg`,
+      `https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/${name}.svg`
+    );
+    lucideInner[key] = { type: 'stroke', inner: extractSvgInner(raw) };
+  }
+
+  return { brandPaths, lucideInner };
+}
+
+function renderIcon(entry, color, x, y, size, strokeWidth = 2) {
+  if (!entry) return '';
+  const scale = r2(size / 24);
+  if (entry.type === 'fill') {
+    return `<g transform="translate(${r2(x)} ${r2(y)}) scale(${scale})" fill="${color}">${entry.inner}</g>`;
+  }
+  return `<g transform="translate(${r2(x)} ${r2(y)}) scale(${scale})" fill="none" stroke="${color}" stroke-width="${strokeWidth}" stroke-linecap="round" stroke-linejoin="round">${entry.inner}</g>`;
+}
 
 /* ---- Tehran time + Jalali (Shamsi) calendar ---------------------- */
 function getTehranClock(date, tz) {
@@ -104,46 +202,6 @@ const segColor = (id, theme) => {
 
 const segAccent = (id, p) => (id === 'coding' || id === 'training' ? p.accent : p.textMuted);
 
-/* ---- Minimal crisp vector icons (24x24 viewBox) ------------------ */
-function activityIcon(icon, color, x, y, size) {
-  const scale = r2(size / 24);
-  const paths = {
-    coding: `
-      <path d="M8.5 7.5 4 12l4.5 4.5M15.5 7.5 20 12l-4.5 4.5M13.6 5.8l-3.2 12.4" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`,
-    school: `
-      <path d="M3 9.5 12 5l9 4.5-9 4.5-9-4.5Z" fill="none" stroke="${color}" stroke-width="1.9" stroke-linejoin="round"/>
-      <path d="M6.5 11.8v4.3c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.3" fill="none" stroke="${color}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M21 9.5v5" fill="none" stroke="${color}" stroke-width="1.9" stroke-linecap="round"/>`,
-    training: `
-      <path d="M7.4 3.5h9.2l3.9 3.9v9.2l-3.9 3.9H7.4l-3.9-3.9V7.4l3.9-3.9Z" fill="none" stroke="${color}" stroke-width="1.8" stroke-linejoin="round"/>
-      <path d="M7.5 12h9M9 9.2v5.6M15 9.2v5.6M6.8 10.6v2.8M17.2 10.6v2.8" fill="none" stroke="${color}" stroke-width="1.9" stroke-linecap="round"/>`,
-    sleep: `
-      <path d="M18.6 14.9A7.4 7.4 0 0 1 9.1 5.4a7.4 7.4 0 1 0 9.5 9.5Z" fill="none" stroke="${color}" stroke-width="1.9" stroke-linejoin="round"/>
-      <path d="M15.2 4.8h3.3l-3.3 3.4h3.3" fill="none" stroke="${color}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`,
-  };
-  return `<g transform="translate(${r2(x)} ${r2(y)}) scale(${scale})">${paths[icon] || paths.coding}</g>`;
-}
-
-function stackIcon(icon, color, x, y, size) {
-  const scale = r2(size / 24);
-  const icons = {
-    python: `<path d="M12 3.2c-2.5 0-4.2.9-4.2 3.2v1.9h4.4v.8H6.4C4.2 9.1 3 10.7 3 13c0 2.4 1.3 4 3.4 4h1.7v-2c0-1.9 1.6-3.4 3.5-3.4h4.4c1.4 0 2.5-1.1 2.5-2.5V6.4c0-2-1.9-3.2-4.5-3.2Zm-2 2.2a.85.85 0 1 1 0 1.7.85.85 0 0 1 0-1.7Z" fill="${color}"/><path d="M12 20.8c2.5 0 4.2-.9 4.2-3.2v-1.9h-4.4v-.8h5.8c2.2 0 3.4-1.6 3.4-3.9 0-2.4-1.3-4-3.4-4h-1.7v2c0 1.9-1.6 3.4-3.5 3.4H8c-1.4 0-2.5 1.1-2.5 2.5v2.7c0 2 1.9 3.2 4.5 3.2Zm2-2.2a.85.85 0 1 1 0-1.7.85.85 0 0 1 0 1.7Z" fill="${color}" opacity="0.75"/>`,
-    javascript: `<rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="${color}" stroke-width="1.8"/><path d="M10.5 10.2v5c0 1.3-.8 2-1.9 2-.8 0-1.4-.3-1.8-.9M17.2 11.4c-.3-.8-.9-1.2-1.9-1.2-1.1 0-1.8.6-1.8 1.4 0 .9.7 1.3 1.9 1.7 1.3.4 2.1.9 2.1 2.1 0 1.2-.9 2-2.4 2-1.2 0-2.1-.5-2.5-1.5" fill="none" stroke="${color}" stroke-width="1.7" stroke-linecap="round"/>`,
-    typescript: `<rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="${color}" stroke-width="1.8"/><path d="M6.5 10.3h5.4M9.2 10.3V17M17.3 11.4c-.3-.8-.9-1.2-1.8-1.2-1 0-1.7.6-1.7 1.4 0 .9.6 1.2 1.8 1.6 1.2.4 2 .9 2 2 0 1.2-.9 1.9-2.2 1.9-1.1 0-2-.5-2.4-1.4" fill="none" stroke="${color}" stroke-width="1.7" stroke-linecap="round"/>`,
-    dart: `<path d="M6 6h9.5l5 5v7.5L15 19H7.5L3 14.5V9l3-3Z" fill="none" stroke="${color}" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 6l12.5 12.5M6 6l9 4 5.5 1" fill="none" stroke="${color}" stroke-width="1.6" stroke-linecap="round"/>`,
-    flutter: `<path d="M14.2 3.2 4.8 12.6l2.9 2.9 12.3-12.3h-5.8ZM14.2 11.8 9.2 16.8l2.9 2.9 7.9-7.9h-5.8Z" fill="${color}" opacity="0.9"/><path d="m9.2 16.8 2.9-2.9 4.5 4.5-2.9 2.9-4.5-4.5Z" fill="${color}" opacity="0.55"/>`,
-    nextjs: `<circle cx="12" cy="12" r="9" fill="none" stroke="${color}" stroke-width="1.8"/><path d="M9 16V8l7.5 10M15.2 8v5.5" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`,
-    gemini: `<path d="M12 2.8c.9 4.8 4.4 8.3 9.2 9.2-4.8.9-8.3 4.4-9.2 9.2-.9-4.8-4.4-8.3-9.2-9.2 4.8-.9 8.3-4.4 9.2-9.2Z" fill="${color}"/>`,
-    agent: `<circle cx="12" cy="5.5" r="2.2" fill="none" stroke="${color}" stroke-width="1.8"/><circle cx="6" cy="17.5" r="2.2" fill="none" stroke="${color}" stroke-width="1.8"/><circle cx="18" cy="17.5" r="2.2" fill="none" stroke="${color}" stroke-width="1.8"/><path d="M11 7.4 7.2 15.5M13 7.4l3.8 8.1M8.2 17.5h7.6" stroke="${color}" stroke-width="1.7" stroke-linecap="round"/>`,
-    llm: `<rect x="5.5" y="5.5" width="13" height="13" rx="3" fill="none" stroke="${color}" stroke-width="1.8"/><path d="M9 9.5h6M9 12.5h6M9 15.5h3.5M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3" stroke="${color}" stroke-width="1.7" stroke-linecap="round"/>`,
-    mongodb: `<path d="M12 2.8c2.8 3.6 4.8 6.8 4.8 10.1 0 3.4-2 6-4.8 7.5-2.8-1.5-4.8-4.1-4.8-7.5 0-3.3 2-6.5 4.8-10.1Z" fill="none" stroke="${color}" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 6.8v14.5" stroke="${color}" stroke-width="1.6" stroke-linecap="round"/>`,
-    postgresql: `<ellipse cx="12" cy="6.5" rx="7" ry="3" fill="none" stroke="${color}" stroke-width="1.8"/><path d="M5 6.5v11c0 1.7 3.1 3 7 3s7-1.3 7-3v-11M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3" fill="none" stroke="${color}" stroke-width="1.8"/>`,
-    gcp: `<path d="M7.4 17.5h9.5a4 4 0 0 0 .8-7.9A5.4 5.4 0 0 0 7.2 8.4a3.8 3.8 0 0 0 .2 9.1Z" fill="none" stroke="${color}" stroke-width="1.8" stroke-linejoin="round"/>`,
-    netlify: `<path d="M12 3.2 20.8 12 12 20.8 3.2 12 12 3.2Z" fill="none" stroke="${color}" stroke-width="1.8" stroke-linejoin="round"/><path d="M7.5 12h9M12 7.5v9" stroke="${color}" stroke-width="1.7" stroke-linecap="round"/>`,
-  };
-  return `<g transform="translate(${r2(x)} ${r2(y)}) scale(${scale})">${icons[icon] || icons.llm}</g>`;
-}
-
 /* ---- Embedded logo loader from assets/logos/ --------------------- */
 const LOGO_EXTS = [
   ['.svg', 'image/svg+xml'],
@@ -205,7 +263,7 @@ function arcPath(cx, cy, r, startDeg, endDeg) {
 }
 
 /* ---- 1) HERO BANNER (920 x 264) ---------------------------------- */
-function buildHero(theme, clock, current) {
+function buildHero(theme, clock, current, icons) {
   const p = palette[theme];
   const cx = 758;
   const cy = 118;
@@ -286,7 +344,7 @@ function buildHero(theme, clock, current) {
     <circle cx="${cx}" cy="${cy}" r="${radius}" fill="none" stroke="${p.borderSubtle}" stroke-width="7"/>
     ${arcsSvg}
     <circle cx="${cx}" cy="${cy}" r="45" fill="${p.bg}" stroke="${p.border}"/>
-    ${activityIcon(current.icon, iconColor, cx - 22, cy - 22, 44)}
+    ${renderIcon(icons.lucideInner[current.icon], iconColor, cx - 21, cy - 21, 42, 1.9)}
 
     <text x="${t0x}" y="${t0y + 3}" text-anchor="middle" font-family="${MONO}" font-size="9.5" fill="${p.textSubtle}">00</text>
     <text x="${t6x}" y="${t6y + 3}" text-anchor="middle" font-family="${MONO}" font-size="9.5" fill="${p.textSubtle}">06</text>
@@ -304,7 +362,7 @@ function buildHero(theme, clock, current) {
 }
 
 /* ---- 2) LIVE DAILY RHYTHM CARD (920 x 170) ----------------------- */
-function buildNowCard(theme, clock, current) {
+function buildNowCard(theme, clock, current, icons) {
   const p = palette[theme];
   const barX = 32;
   const barW = 856;
@@ -365,7 +423,7 @@ function buildNowCard(theme, clock, current) {
   <rect x="0.5" y="0.5" width="919" height="169" rx="16" fill="${p.surface}" stroke="${p.border}"/>
 
   <rect x="32" y="22" width="62" height="62" rx="14" fill="${iconBg}" fill-opacity="${iconBgOp}" stroke="${iconStroke}" stroke-opacity="${iconStrokeOp}"/>
-  ${activityIcon(current.icon, iconColor, 46, 36, 34)}
+  ${renderIcon(icons.lucideInner[current.icon], iconColor, 46, 36, 34, 1.9)}
 
   <text x="112" y="40" font-family="${MONO}" font-size="10.5" font-weight="700" letter-spacing="1.1" fill="${segAccent(current.id, p)}">RIGHT NOW &#xB7; ${esc(cfg.timezoneLabel.toUpperCase())} (UTC+3:30)</text>
   <text x="112" y="68" font-family="${SANS}" font-size="24" font-weight="700" fill="${p.text}">${esc(current.label)}</text>
@@ -438,7 +496,7 @@ function buildProjectCard(project, theme) {
 }
 
 /* ---- 4) STACK BENTO CARD (452 x 154) ----------------------------- */
-function buildStackCard(group, theme) {
+function buildStackCard(group, theme, icons) {
   const p = palette[theme];
   const maxRowRight = 428;
   let x = 24;
@@ -457,9 +515,10 @@ function buildStackCard(group, theme) {
       const cx = x;
       const cy = y;
       x += w + gapX;
+      const iconEntry = icons.brandPaths[item.icon] || icons.lucideInner[item.icon];
       return `<g>
     <rect x="${cx}" y="${cy}" width="${w}" height="${chipH}" rx="8" fill="${p.surfaceElevated}" stroke="${p.border}"/>
-    ${stackIcon(item.icon, p.accent, cx + 10, cy + 7.5, 15)}
+    ${renderIcon(iconEntry, p.accent, cx + 10, cy + 7.5, 15, 2)}
     <text x="${cx + 31}" y="${cy + 19.5}" font-family="${SANS}" font-size="12" font-weight="600" fill="${p.text}">${esc(item.name)}</text>
   </g>`;
     })
@@ -476,6 +535,7 @@ function buildStackCard(group, theme) {
 }
 
 /* ---- Emit all cards ---------------------------------------------- */
+const icons = await loadIcons();
 mkdirSync(ASSETS, { recursive: true });
 const now = parseNowArg();
 const clock = getTehranClock(now, cfg.timezone);
@@ -488,13 +548,13 @@ const emit = (filename, content) => {
 };
 
 for (const theme of ['dark', 'light']) {
-  emit(`hero-${theme}.svg`, buildHero(theme, clock, current));
-  emit(`now-${theme}.svg`, buildNowCard(theme, clock, current));
+  emit(`hero-${theme}.svg`, buildHero(theme, clock, current, icons));
+  emit(`now-${theme}.svg`, buildNowCard(theme, clock, current, icons));
   for (const project of cfg.projects) {
     emit(`project-${project.id}-${theme}.svg`, buildProjectCard(project, theme));
   }
   for (const group of cfg.stack) {
-    emit(`stack-${group.id}-${theme}.svg`, buildStackCard(group, theme));
+    emit(`stack-${group.id}-${theme}.svg`, buildStackCard(group, theme, icons));
   }
 }
 
