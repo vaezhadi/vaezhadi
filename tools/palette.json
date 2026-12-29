@@ -20,19 +20,19 @@
   },
   "light": {
     "bg": "#ffffff",
-    "surface": "#f6f8fa",
+    "surface": "#f7f5f2",
     "surfaceElevated": "#ffffff",
-    "border": "#d0d7de",
-    "borderSubtle": "#e5e7eb",
-    "text": "#1f2328",
-    "textMuted": "#59636e",
-    "textSubtle": "#6e7781",
-    "accent": "#d97706",
-    "accentSecondary": "#ea580c",
-    "accentGradient": ["#d97706", "#ea580c"],
-    "accentSoft": "rgba(217, 119, 6, 0.10)",
-    "accentBorder": "rgba(217, 119, 6, 0.30)",
-    "glow": "rgba(245, 158, 11, 0.10)",
-    "chartRamp": ["#ebedf0", "#fde68a", "#f59e0b", "#d97706", "#b45309"]
+    "border": "#e4e0d8",
+    "borderSubtle": "#ece8e1",
+    "text": "#1c1917",
+    "textMuted": "#57534e",
+    "textSubtle": "#78716c",
+    "accent": "#b45309",
+    "accentSecondary": "#c2410c",
+    "accentGradient": ["#b45309", "#c2410c"],
+    "accentSoft": "rgba(194, 65, 12, 0.08)",
+    "accentBorder": "rgba(180, 83, 9, 0.24)",
+    "glow": "rgba(194, 65, 12, 0.08)",
+    "chartRamp": ["#efede8", "#e7c8b0", "#d98a5b", "#c2410c", "#7c2d12"]
   }
 }
