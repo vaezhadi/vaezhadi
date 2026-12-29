@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="170" viewBox="0 0 920 170" role="img" aria-label="Daily schedule right now: Training (Tehran 19:02 · 8 Dey 1405)">
+  <rect x="0.5" y="0.5" width="919" height="169" rx="16" fill="#121417" stroke="#26282e"/>
+
+  <rect x="32" y="22" width="62" height="62" rx="14" fill="#f59e0b" fill-opacity="0.14" stroke="#f59e0b" stroke-opacity="0.34"/>
+  <g transform="translate(46 36) scale(1.42)">
+    <path d="M7.4 3.5h9.2l3.9 3.9v9.2l-3.9 3.9H7.4l-3.9-3.9V7.4l3.9-3.9Z" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M7.5 12h9M9 9.2v5.6M15 9.2v5.6M6.8 10.6v2.8M17.2 10.6v2.8" fill="none" stroke="#f59e0b" stroke-width="1.9" stroke-linecap="round"/>
+  </g>
+
+  <text x="112" y="40" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace" font-size="10.5" font-weight="700" letter-spacing="1.1" fill="#f59e0b">RIGHT NOW &#xB7; TEHRAN (UTC+3:30)</text>
+  <text x="112" y="68" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="24" font-weight="700" fill="#e6edf3">Training</text>
+  <text x="112" y="85" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#8b949e">Recreational MMA</text>
+
+  <rect x="692" y="26" width="196" height="28" rx="14" fill="#181b20" stroke="#26282e"/>
+  <circle cx="706" cy="40" r="3.2" fill="#f59e0b"/>
+  <text x="716" y="44" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace" font-size="10.5" fill="#8b949e">Tehran 19:02 &#xB7; 8 Dey 1405</text>
+
+  <text x="32" y="106" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace" font-size="10" fill="#6e7681">00</text>
+  <text x="281.67" y="106" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace" font-size="10" fill="#6e7681">07</text>
+  <text x="460" y="106" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace" font-size="10" fill="#6e7681">12</text>
+  <text x="602.67" y="106" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace" font-size="10" fill="#6e7681">16</text>
+  <text x="674" y="106" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace" font-size="10" fill="#6e7681">18</text>
+  <text x="816.67" y="106" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace" font-size="10" fill="#6e7681">22</text>
+  <text x="888" y="106" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace" font-size="10" fill="#6e7681">24</text>
+
+  <rect x="33" y="114" width="247.67" height="14" rx="4" fill="#1e2026" opacity="0.78"/>
+  <rect x="282.67" y="114" width="319" height="14" rx="4" fill="#36322d" opacity="0.78"/>
+  <rect x="603.67" y="114" width="69.33" height="14" rx="4" fill="#f59e0b" opacity="0.78"/>
+  <rect x="675" y="114" width="140.67" height="14" rx="4" fill="#b45309" opacity="1"/>
+  <rect x="817.67" y="114" width="33.67" height="14" rx="4" fill="#f59e0b" opacity="0.78"/>
+  <rect x="853.33" y="114" width="33.67" height="14" rx="4" fill="#1e2026" opacity="0.78"/>
+
+  <line x1="710.86" y1="109" x2="710.86" y2="133" stroke="#e6edf3" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="710.86" cy="121" r="6.5" fill="#f59e0b" stroke="#121417" stroke-width="2"/>
+
+  <g><rect x="32" y="141" width="10" height="10" rx="3" fill="#1e2026"/><text x="48" y="150" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace" font-size="10.5" fill="#8b949e">Sleep 23&#x2013;07</text></g>
+  <g><rect x="150" y="141" width="10" height="10" rx="3" fill="#36322d"/><text x="166" y="150" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace" font-size="10.5" fill="#8b949e">School 07&#x2013;16</text></g>
+  <g><rect x="275" y="141" width="10" height="10" rx="3" fill="#f59e0b"/><text x="291" y="150" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace" font-size="10.5" fill="#8b949e">Coding 16&#x2013;18, 22&#x2013;23</text></g>
+  <g><rect x="445" y="141" width="10" height="10" rx="3" fill="#b45309"/><text x="461" y="150" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace" font-size="10.5" fill="#e6edf3">MMA 18&#x2013;22</text></g>
+</svg>

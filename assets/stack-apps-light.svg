@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="452" height="154" viewBox="0 0 452 154" role="img" aria-label="Apps &amp; Web stack">
+  <rect x="0.5" y="0.5" width="451" height="153" rx="16" fill="#f7f5f2" stroke="#e4e0d8"/>
+  <text x="24" y="38" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#1c1917">Apps &amp; Web</text>
+  <text x="428" y="38" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace" font-size="10.5" letter-spacing="0.6" fill="#78716c">MOBILE &amp; FRONTEND</text>
+  <line x1="24" y1="52" x2="428" y2="52" stroke="#ece8e1" stroke-width="1"/>
+  <g><rect x="24" y="70" width="90" height="30" rx="8" fill="#ffffff" stroke="#e4e0d8"/><g transform="translate(34 77.5) scale(0.63)"><path d="M14.2 3.2 4.8 12.6l2.9 2.9 12.3-12.3h-5.8ZM14.2 11.8 9.2 16.8l2.9 2.9 7.9-7.9h-5.8Z" fill="#b45309" opacity="0.9"/><path d="m9.2 16.8 2.9-2.9 4.5 4.5-2.9 2.9-4.5-4.5Z" fill="#b45309" opacity="0.55"/></g><text x="55" y="89.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#1c1917">Flutter</text></g>
+  <g><rect x="122" y="70" width="90" height="30" rx="8" fill="#ffffff" stroke="#e4e0d8"/><g transform="translate(132 77.5) scale(0.63)"><circle cx="12" cy="12" r="9" fill="none" stroke="#b45309" stroke-width="1.8"/><path d="M9 16V8l7.5 10M15.2 8v5.5" fill="none" stroke="#b45309" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><text x="153" y="89.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#1c1917">Next.js</text></g>
+</svg>

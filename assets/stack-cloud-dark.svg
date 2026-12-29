@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="452" height="154" viewBox="0 0 452 154" role="img" aria-label="Cloud &amp; Deploy stack">
+  <rect x="0.5" y="0.5" width="451" height="153" rx="16" fill="#121417" stroke="#26282e"/>
+  <text x="24" y="38" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#e6edf3">Cloud &amp; Deploy</text>
+  <text x="428" y="38" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace" font-size="10.5" letter-spacing="0.6" fill="#6e7681">INFRA &amp; HOSTING</text>
+  <line x1="24" y1="52" x2="428" y2="52" stroke="#1e2026" stroke-width="1"/>
+  <g><rect x="24" y="70" width="126" height="30" rx="8" fill="#181b20" stroke="#26282e"/><g transform="translate(34 77.5) scale(0.63)"><path d="M7.4 17.5h9.5a4 4 0 0 0 .8-7.9A5.4 5.4 0 0 0 7.2 8.4a3.8 3.8 0 0 0 .2 9.1Z" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-linejoin="round"/></g><text x="55" y="89.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#e6edf3">Google Cloud</text></g>
+  <g><rect x="158" y="70" width="90" height="30" rx="8" fill="#181b20" stroke="#26282e"/><g transform="translate(168 77.5) scale(0.63)"><path d="M12 3.2 20.8 12 12 20.8 3.2 12 12 3.2Z" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-linejoin="round"/><path d="M7.5 12h9M12 7.5v9" stroke="#f59e0b" stroke-width="1.7" stroke-linecap="round"/></g><text x="189" y="89.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#e6edf3">Netlify</text></g>
+</svg>
