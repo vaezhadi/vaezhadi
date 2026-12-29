@@ -1,65 +1,131 @@
 {
   "identity": {
+    "name": "vahadi",
     "handle": "vaezhadi",
-    "name": "Hadi Vaez",
-    "role": "Full-Stack Developer",
-    "tagline": "Student by day, developer by night, noob gamer at heart",
-    "location": "Raccoon City",
-    "timezone": "UTC+03:30",
-    "availableFor": "Freelance · Full-time",
-    "email": "hello@example.com",
-    "about": "Into small problem-solving projects and needlessly creative UI animations. Hates the terminal and servers — uses them anyway.",
-    "aboutRows": [
-      {
-        "icon": "sparkle",
-        "text": "Into small problem-solving projects and needlessly creative UI animations."
-      },
-      {
-        "icon": "terminal",
-        "text": "Hates the terminal and servers"
-      },
-      {
-        "icon": "emoji:1f611",
-        "text": "uses them anyway"
-      }
+    "prompt": "~/vahadi > whoami",
+    "role": "Vibe Coder",
+    "statuses": [
+      "building KIBO",
+      "working on Flow"
+    ],
+    "bio": [
+      "Vibe coder & recreational MMA athlete.",
+      "Turning ideas into small, working apps with AI."
     ]
   },
-  "socials": [],
-  "skills": [
+  "timezone": "Asia/Tehran",
+  "timezoneLabel": "Tehran",
+  "schedule": [
     {
-      "name": "Flutter"
+      "id": "sleep",
+      "label": "Sleeping",
+      "shortLabel": "Sleep",
+      "sub": "Offline · Recharging",
+      "hoursText": "23–07",
+      "icon": "sleep",
+      "segments": [
+        [0, 7],
+        [23, 24]
+      ]
     },
     {
-      "name": "Dart"
+      "id": "school",
+      "label": "At School",
+      "shortLabel": "School",
+      "sub": "Classes · Learning",
+      "hoursText": "07–16",
+      "icon": "school",
+      "segments": [
+        [7, 16]
+      ]
     },
     {
-      "name": "Python"
+      "id": "coding",
+      "label": "Coding",
+      "shortLabel": "Coding",
+      "sub": "Building small apps with AI",
+      "hoursText": "16–18, 22–23",
+      "icon": "coding",
+      "segments": [
+        [16, 18],
+        [22, 23]
+      ]
     },
     {
-      "name": "JavaScript"
-    },
-    {
-      "name": "Go"
-    },
-    {
-      "name": "C++"
+      "id": "training",
+      "label": "Training",
+      "shortLabel": "MMA",
+      "sub": "Recreational MMA",
+      "hoursText": "18–22",
+      "icon": "training",
+      "segments": [
+        [18, 22]
+      ]
     }
   ],
-  "stack": {
-    "primary": [
-      "Flutter",
-      "Dart",
-      "Python",
-      "JavaScript",
-      "Go",
-      "C++"
-    ],
-    "learning": [],
-    "tools": []
-  },
-  "projects": [],
-  "quote": "Talk is cheap. Show me the code.",
-  "footer": {
-    "headline": "Let’s build something."
-  }
+  "projects": [
+    {
+      "id": "kibo",
+      "name": "KIBO",
+      "badge": "School AI OS",
+      "logo": "kibo",
+      "fallbackLetter": "K",
+      "description": "An AI operating system for education. One role-aware workspace where students, teachers, principals and parents share the same source of truth — starting with schools, built for any place where people learn.",
+      "tags": ["Role-aware", "Education", "AI OS"],
+      "url": ""
+    },
+    {
+      "id": "flow",
+      "name": "Flow",
+      "badge": "with Ultra",
+      "logo": "flow",
+      "fallbackLetter": "F",
+      "description": "A Persian-first personal development and productivity app bringing tasks, goals, mood journaling, planning, progress reports, calendar views, focus tools, notes, and an AI companion into one RTL Jalali interface.",
+      "tags": ["Persian-first", "RTL", "Jalali"],
+      "url": ""
+    }
+  ],
+  "stack": [
+    {
+      "id": "languages",
+      "title": "Languages",
+      "subtitle": "Core",
+      "items": [
+        { "name": "Python", "icon": "python" },
+        { "name": "JavaScript", "icon": "javascript" },
+        { "name": "TypeScript", "icon": "typescript" },
+        { "name": "Dart", "icon": "dart" }
+      ]
+    },
+    {
+      "id": "apps",
+      "title": "Apps & Web",
+      "subtitle": "Mobile & Frontend",
+      "items": [
+        { "name": "Flutter", "icon": "flutter" },
+        { "name": "Next.js", "icon": "nextjs" }
+      ]
+    },
+    {
+      "id": "ai-data",
+      "title": "AI & Data",
+      "subtitle": "Models & Storage",
+      "items": [
+        { "name": "Gemini", "icon": "gemini" },
+        { "name": "AI Agents", "icon": "agent" },
+        { "name": "LLMs", "icon": "llm" },
+        { "name": "MongoDB", "icon": "mongodb" },
+        { "name": "PostgreSQL", "icon": "postgresql" }
+      ]
+    },
+    {
+      "id": "cloud",
+      "title": "Cloud & Deploy",
+      "subtitle": "Infra & Hosting",
+      "items": [
+        { "name": "Google Cloud", "icon": "gcp" },
+        { "name": "Netlify", "icon": "netlify" }
+      ]
+    }
+  ]
 }
