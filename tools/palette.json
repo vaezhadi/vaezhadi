@@ -1,0 +1,38 @@
+{
+  "name": "Warm Amber & Copper",
+  "slug": "amber-copper",
+  "dark": {
+    "bg": "#0d1117",
+    "surface": "#121417",
+    "surfaceElevated": "#181b20",
+    "border": "#26282e",
+    "borderSubtle": "#1e2026",
+    "text": "#e6edf3",
+    "textMuted": "#8b949e",
+    "textSubtle": "#6e7681",
+    "accent": "#f59e0b",
+    "accentSecondary": "#fb923c",
+    "accentGradient": ["#f59e0b", "#fb923c"],
+    "accentSoft": "rgba(245, 158, 11, 0.12)",
+    "accentBorder": "rgba(245, 158, 11, 0.30)",
+    "glow": "rgba(245, 158, 11, 0.14)",
+    "chartRamp": ["#1e2026", "#78350f", "#b45309", "#f59e0b", "#fb923c"]
+  },
+  "light": {
+    "bg": "#ffffff",
+    "surface": "#f6f8fa",
+    "surfaceElevated": "#ffffff",
+    "border": "#d0d7de",
+    "borderSubtle": "#e5e7eb",
+    "text": "#1f2328",
+    "textMuted": "#59636e",
+    "textSubtle": "#6e7781",
+    "accent": "#d97706",
+    "accentSecondary": "#ea580c",
+    "accentGradient": ["#d97706", "#ea580c"],
+    "accentSoft": "rgba(217, 119, 6, 0.10)",
+    "accentBorder": "rgba(217, 119, 6, 0.30)",
+    "glow": "rgba(245, 158, 11, 0.10)",
+    "chartRamp": ["#ebedf0", "#fde68a", "#f59e0b", "#d97706", "#b45309"]
+  }
+}
